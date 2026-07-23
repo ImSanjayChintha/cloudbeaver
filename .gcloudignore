@@ -1,0 +1,39 @@
+# Keep the Cloud Build upload small & fast.
+# Docker context is the repo root: needs webapp/ + server GraphQL schemas.
+
+.git
+.github
+.vscode
+**/agent-transcripts
+**/.cursor
+
+# Java build outputs (schemas under server/bundles/*/schema are kept)
+server/**/target
+server/**/bin
+**/*.class
+**/*.jar
+
+# Local full-build staging produced by deploy/build.sh|build.bat
+deploy/cloudbeaver
+deploy/drivers
+deploy/logs
+deploy/docker/logs
+deploy/docker/workspace
+
+# Node / Yarn build artifacts (rebuilt inside the Docker image).
+# Do NOT ignore **/artifacts/lib — yarn.lock checksums that path (react-data-grid).
+**/node_modules
+**/dist
+webapp/packages/**/lib
+webapp/common-react/@dbeaver/*/lib
+webapp/common-typescript/**/lib
+webapp/**/.pnp.*
+webapp/.yarn/unplugged
+webapp/.yarn/install-state.gz
+
+# Misc
+**/.DS_Store
+**/*.log
+**/*.md
+!deploy/cloudrun/README.md
+!webapp/readme.md

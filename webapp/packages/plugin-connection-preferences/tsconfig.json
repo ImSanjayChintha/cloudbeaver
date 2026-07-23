@@ -56,9 +56,6 @@
       "path": "../core-view"
     },
     {
-      "path": "../plugin-connections"
-    },
-    {
       "path": "../plugin-navigation-tree"
     }
   ],
@@ -66,7 +63,8 @@
     "__custom_mocks__/**/*",
     "src/**/*",
     "src/**/*.json",
-    "src/**/*.css"
+    "src/**/*.css",
+    "src/**/*.scss"
   ],
   "exclude": [
     "**/node_modules",

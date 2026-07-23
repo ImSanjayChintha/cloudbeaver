@@ -39,8 +39,7 @@ export function useGridSelectedCellsPaste(
 
   const onKeydownHandler = useCallback(
     async (event: DataGridCellKeyboardEvent) => {
-      const isPasteShortcut =
-        (event.ctrlKey || event.metaKey) && !event.altKey && (event.key.toLowerCase() === 'v' || event.nativeEvent.code === EVENT_KEY_CODE.V);
+      const isPasteShortcut = (event.ctrlKey || event.metaKey) && event.nativeEvent.code === EVENT_KEY_CODE.V;
       const selectedCells = selectAction?.getActiveElements();
 
       if (!isPasteShortcut) {
@@ -61,16 +60,6 @@ export function useGridSelectedCellsPaste(
         return;
       }
 
-      if (selectedCells.length === 1) {
-        const [target] = selectedCells;
-
-        if (target && tableData.isCellEditable(target)) {
-          tableData.editor.set(target, clipboardText);
-        }
-
-        return;
-      }
-
       const matrix = parseTSV(clipboardText);
       const rows = matrix.length;
       const cols = matrix[0]?.length ?? 0;
@@ -80,7 +69,7 @@ export function useGridSelectedCellsPaste(
       }
 
       const getRowIdx = (key: IGridDataKey) => tableData.getRowIndexFromKey(key.row);
-      const getColIdx = (key: IGridDataKey) => tableData.getVisualColumnIndexFromColumnKey(key.column);
+      const getColIdx = (key: IGridDataKey) => tableData.getColumnIndexFromColumnKey(key.column);
 
       // row-major order (top-to-bottom, left-to-right)
       const targets = selectedCells.slice().sort((a, b) => {

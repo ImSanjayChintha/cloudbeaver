@@ -32,7 +32,7 @@ export interface IDataContainerOptions extends IDatabaseDataOptions {
   containerNodePath: string;
 }
 
-export class ContainerDataSource<TOptions extends IDataContainerOptions = IDataContainerOptions> extends ResultSetDataSource<TOptions> {
+export class ContainerDataSource extends ResultSetDataSource<IDataContainerOptions> {
   currentTask: ITask<SqlExecuteInfo> | null;
 
   override get canCancel(): boolean {
@@ -216,7 +216,6 @@ export class ContainerDataSource<TOptions extends IDataContainerOptions = IDataC
         limit,
         constraints: options.constraints,
         where: options.whereFilter || undefined,
-        anyConstraint: options.anyConstraint,
       },
       dataFormat: this.dataFormat,
     };

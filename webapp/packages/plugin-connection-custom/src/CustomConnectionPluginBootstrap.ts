@@ -126,7 +126,6 @@ export class CustomConnectionPluginBootstrap extends Bootstrap {
           isProjectNode,
           isConnectionFolder,
         );
-
         const node = selectedNode?.folderId ? this.navNodeInfoResource.get(selectedNode.folderId) : undefined;
         const folderPath = node ? getFolderPath(node) : undefined;
         await this.openConnectionsDialog(projectId, folderPath);

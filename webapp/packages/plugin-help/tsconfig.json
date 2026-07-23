@@ -65,9 +65,6 @@
       "path": "../plugin-sql-editor"
     },
     {
-      "path": "../plugin-sql-editor-execution-plan"
-    },
-    {
       "path": "../plugin-sql-editor-navigation-tab-script"
     },
     {
@@ -78,7 +75,8 @@
     "__custom_mocks__/**/*",
     "src/**/*",
     "src/**/*.json",
-    "src/**/*.css"
+    "src/**/*.css",
+    "src/**/*.scss"
   ],
   "exclude": [
     "**/node_modules",

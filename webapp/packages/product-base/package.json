@@ -3,6 +3,7 @@
   "type": "module",
   "sideEffects": [
     "src/**/*.css",
+    "src/**/*.scss",
     "public/**/*"
   ],
   "version": "0.1.0",
