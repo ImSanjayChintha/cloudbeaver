@@ -17,7 +17,7 @@ import { baseConfigurationPlugin } from '@cloudbeaver/product-base';
 import packageJson from './package.json';
 
 /** Default API backend for local Vite; override with `$env:server="https://..."` (PowerShell). */
-const DEFAULT_API_SERVER = 'https://cloudbeaver-25227474681.europe-southwest1.run.app';
+const DEFAULT_API_SERVER = 'https://cloudbeaver-jhlc756lsa-no.a.run.app';
 
 function toWsTarget(httpTarget: string): string {
   return httpTarget.replace(/^http/i, 'ws');

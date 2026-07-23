@@ -152,9 +152,9 @@
       "type": "pickString",
       "id": "stage.ce",
       "description": "CE Stage servers",
-      "default": "https://cloudbeaver-25227474681.europe-southwest1.run.app/",
+      "default": "https://cloudbeaver-jhlc756lsa-no.a.run.app/",
       "options": [
-        "https://cloudbeaver-25227474681.europe-southwest1.run.app/",
+        "https://cloudbeaver-jhlc756lsa-no.a.run.app/",
         "http://localhost:8978/"
       ]
     }

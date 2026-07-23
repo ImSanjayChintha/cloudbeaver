@@ -151,7 +151,7 @@ After deploy, point the frontend proxy at the Cloud Run URL (already the default
 in `webapp/packages/product-default/vite.config.ts`):
 
 ```powershell
-$env:server = "https://corexstack-cloudbeaver-….run.app/"   # use the URL printed after deploy
+$env:server = "https://cloudbeaver-jhlc756lsa-no.a.run.app/"
 yarn workspace @cloudbeaver/product-default dev
 ```
 
