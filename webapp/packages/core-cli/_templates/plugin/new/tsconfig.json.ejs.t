@@ -28,7 +28,8 @@ to: <%= name %>/tsconfig.json
     "__custom_mocks__/**/*",
     "src/**/*",
     "src/**/*.json",
-    "src/**/*.css"
+    "src/**/*.css",
+    "src/**/*.scss"
   ],
   "exclude": [
     "**/node_modules",

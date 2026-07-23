@@ -29,9 +29,6 @@
       "path": "../core-cli"
     },
     {
-      "path": "../core-connections"
-    },
-    {
       "path": "../core-di"
     },
     {
@@ -72,7 +69,8 @@
     "__custom_mocks__/**/*",
     "src/**/*",
     "src/**/*.json",
-    "src/**/*.css"
+    "src/**/*.css",
+    "src/**/*.scss"
   ],
   "exclude": [
     "**/node_modules",

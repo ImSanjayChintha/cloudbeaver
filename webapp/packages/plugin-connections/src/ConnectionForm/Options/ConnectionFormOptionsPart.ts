@@ -58,7 +58,6 @@ const defaultStateGetter = (connectionId?: string, credentials?: Record<string, 
     expertSettingsValues: {},
     networkHandlersConfig: [],
     providerProperties: {},
-    connectionType: 'dev',
   }) as IConnectionFormOptionsState;
 
 export class ConnectionFormOptionsPart extends FormPart<IConnectionFormOptionsState, IConnectionFormState> {
@@ -201,11 +200,10 @@ export class ConnectionFormOptionsPart extends FormPart<IConnectionFormOptionsSt
       return;
     }
 
-    const [authPropertiesInfo, customOptionsInfo, providerPropertiesInfo, connection] = await Promise.all([
+    const [authPropertiesInfo, customOptionsInfo, providerPropertiesInfo] = await Promise.all([
       this.connectionInfoAuthPropertiesResource.load(this.connectionKey),
       this.connectionInfoCustomOptionsResource.load(this.connectionKey),
       this.connectionInfoProviderPropertiesResource.load(this.connectionKey),
-      this.connectionInfoResource.load(this.connectionKey),
     ]);
 
     const config: ConnectionConfig = defaultStateGetter();
@@ -224,8 +222,6 @@ export class ConnectionFormOptionsPart extends FormPart<IConnectionFormOptionsSt
 
     config.url = customOptionsInfo.url;
     config.folder = customOptionsInfo.folder;
-
-    config.connectionType = connection.connectionType;
 
     config.authModelId = authPropertiesInfo.authModel;
     config.saveCredentials = authPropertiesInfo.credentialsSaved;
@@ -390,25 +386,18 @@ export class ConnectionFormOptionsPart extends FormPart<IConnectionFormOptionsSt
       const authPropertiesInfo = this.connectionKey ? await this.connectionInfoAuthPropertiesResource.load(this.connectionKey) : undefined;
 
       const properties = await this.getConnectionAuthModelProperties(this.state.authModelId, authPropertiesInfo);
-      const passwordProperties = properties.filter(property => property.features.includes('password'));
+      const passwordProperty = properties.find(property => property.features.includes('password'));
+      const isPasswordEmpty =
+        passwordProperty &&
+        (this.state.credentials?.[passwordProperty.id!] === getObjectPropertyDefaultValue(passwordProperty) ||
+          !this.state.credentials?.[passwordProperty.id!]);
 
       if (isCredentialsChanged(properties, this.state.credentials!)) {
         this.state.credentials = prepareDynamicProperties(properties, toJS(this.state.credentials!));
       }
 
-      if (passwordProperties.length > 0) {
-        for (const passwordProperty of passwordProperties) {
-          if (!passwordProperty.id) {
-            continue;
-          }
-
-          if (
-            this.state.credentials?.[passwordProperty.id] === getObjectPropertyDefaultValue(passwordProperty) ||
-            (!passwordProperty.features.includes('file') && !this.state.credentials?.[passwordProperty.id])
-          ) {
-            delete this.state.credentials?.[passwordProperty.id];
-          }
-        }
+      if (isPasswordEmpty) {
+        delete this.state.credentials?.[passwordProperty.id!];
       }
     }
 

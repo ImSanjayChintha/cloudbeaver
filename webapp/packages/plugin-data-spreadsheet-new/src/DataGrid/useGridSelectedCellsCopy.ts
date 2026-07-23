@@ -12,12 +12,13 @@ import { useService } from '@cloudbeaver/core-di';
 import { EventContext, EventStopPropagationFlag } from '@cloudbeaver/core-events';
 import { copyToClipboard } from '@cloudbeaver/core-utils';
 import {
+  DatabaseSelectAction,
   DataViewerService,
   type IGridColumnKey,
   type IGridDataKey,
   GridDataKeysUtils,
+  ResultSetSelectAction,
   useDataViewerCopyHandler,
-  GridSelectAction,
 } from '@cloudbeaver/plugin-data-viewer';
 
 import type { IDataGridSelectionContext } from './DataGridSelection/DataGridSelectionContext.js';
@@ -46,7 +47,7 @@ function getSelectedCellsValue(tableData: ITableData, selectedCells: Map<string,
   const rowsValues: string[] = [];
   for (const rowSelection of orderedSelectedCells.values()) {
     const rowCellsValues: string[] = [];
-    for (const column of tableData.view.visualColumnKeys) {
+    for (const column of tableData.view.columnKeys) {
       if (!selectedColumns.some(columnKey => GridDataKeysUtils.isEqual(columnKey, column))) {
         continue;
       }
@@ -67,7 +68,7 @@ function getSelectedCellsValue(tableData: ITableData, selectedCells: Map<string,
 
 export function useGridSelectedCellsCopy(
   tableData: ITableData,
-  selectAction: GridSelectAction | undefined,
+  selectAction: DatabaseSelectAction | undefined,
   selectionContext: IDataGridSelectionContext,
 ) {
   const dataViewerService = useService(DataViewerService);
@@ -75,14 +76,11 @@ export function useGridSelectedCellsCopy(
   const copyEventHandler = useDataViewerCopyHandler();
 
   const onKeydownHandler = useCallback((event: React.KeyboardEvent) => {
-    const isCopyShortcut =
-      (event.ctrlKey || event.metaKey) && !event.altKey && (event.key.toLowerCase() === 'c' || event.nativeEvent.code === EVENT_KEY_CODE.C);
-
-    if (isCopyShortcut) {
+    if ((event.ctrlKey || event.metaKey) && event.nativeEvent.code === EVENT_KEY_CODE.C) {
       const activeElement = document.activeElement as HTMLElement | null;
       const isEditing = activeElement?.matches('input, textarea, [contenteditable="true"]');
 
-      if (isEditing) {
+      if(isEditing) {
         return;
       }
 
@@ -95,8 +93,11 @@ export function useGridSelectedCellsCopy(
       EventContext.set(event, EventStopPropagationFlag);
 
       if (dataViewerService.canCopyData) {
-        const focusedElement = props.selectAction?.getFocusedElement();
+        if (!(props.selectAction instanceof ResultSetSelectAction)) {
+          throw new Error('Copying data is not supported');
+        }
 
+        const focusedElement = props.selectAction?.getFocusedElement();
         let value: string | null = null;
 
         if (Array.from(props.selectionContext.selectedCells.keys()).length > 0) {

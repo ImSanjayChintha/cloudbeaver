@@ -37,18 +37,15 @@ import { ResultSetSelectAction } from '../DatabaseDataModel/Actions/ResultSet/Re
 import { ResultSetViewAction } from '../DatabaseDataModel/Actions/ResultSet/ResultSetViewAction.js';
 import { IDatabaseDataSelectAction } from '../DatabaseDataModel/Actions/IDatabaseDataSelectAction.js';
 import { DatabaseDataFeature } from '../DatabaseDataModel/IDatabaseDataSource.js';
-import { IDatabaseReferencesAction } from '../DatabaseDataModel/Actions/IDatabaseReferencesAction.js';
-import { ResultSetReferencesAction } from '../DatabaseDataModel/Actions/ResultSet/ResultSetReferencesAction.js';
 
 export interface IRowIdentifierInfo {
   state: SqlRowIdentifierState | null;
   identifier: SqlRowIdentifier | null;
 }
 
-export abstract class ResultSetDataSource<TOptions extends IDatabaseDataOptions = IDatabaseDataOptions> extends DatabaseDataSource<
-  TOptions,
-  IDatabaseResultSet
-> {
+export abstract class ResultSetDataSource<TOptions extends IDatabaseDataOptions = IDatabaseDataOptions>
+  extends DatabaseDataSource<TOptions, IDatabaseResultSet>
+{
   executionContext: IConnectionExecutionContext | null;
   totalCountRequestTask: ITask<number> | null;
   private keepExecutionContextOnDispose: boolean;
@@ -75,8 +72,7 @@ export abstract class ResultSetDataSource<TOptions extends IDatabaseDataOptions 
       .registerAction(IDatabaseDataSelectAction, ResultSetSelectAction)
       .registerAction(IDatabaseDataFormatAction, ResultSetFormatAction)
       .registerAction(IDatabaseDataCacheAction, ResultSetCacheAction)
-      .registerAction(IDatabaseDataConstraintAction, DatabaseDataConstraintAction)
-      .registerAction(IDatabaseReferencesAction, ResultSetReferencesAction);
+      .registerAction(IDatabaseDataConstraintAction, DatabaseDataConstraintAction);
 
     makeObservable(this, {
       totalCountRequestTask: observable.ref,

@@ -55,7 +55,7 @@ export const DataViewerRequestQueryViewerDialog: DialogComponent<IPayload> = obs
     sqlEditorNavigatorService.openNewEditor({
       name,
       dataSourceKey: LocalStorageSqlDataSource.key,
-      connectionKey: key,
+      connectionKey: props.payload.connectionKey,
       catalogId: container.catalogId,
       schemaId: container.schemaId,
       query: props.payload.query,

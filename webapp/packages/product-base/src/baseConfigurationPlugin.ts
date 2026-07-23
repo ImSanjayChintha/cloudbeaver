@@ -20,7 +20,7 @@ import legacy from '@vitejs/plugin-legacy';
 
 export function baseConfigurationPlugin(mode: string, packageJson: any): PluginOption {
   const isProduction = mode === 'production';
-  const envServer = process.env['server'];
+  const envServer = process.env['server']?.replace(/\/$/, '');
   const productVersion = isProduction ? withTimestamp(packageJson.version) : packageJson.version;
 
   return [
@@ -63,24 +63,26 @@ export function baseConfigurationPlugin(mode: string, packageJson: any): PluginO
             cors: {
               origin: /(^https?:\/\/(?:(?:[^:]+\.)?localhost|127\.0\.0\.1|\[::1\])(?::\d+)?$|^vscode-webview:\/\/|^vscode-file:\/\/vscode-app)/,
             },
-            proxy: {
-              '/api': {
-                target: envServer,
-                changeOrigin: true,
-                secure: false,
-              },
-              '/auth-external': {
-                target: envServer,
-                changeOrigin: true,
-                secure: false,
-              },
-              '/api/ws': {
-                target: envServer?.replace('http:', 'ws:'),
-                ws: true,
-                rewriteWsOrigin: true,
-                secure: false,
-              },
-            },
+            proxy: envServer
+              ? {
+                  '/api': {
+                    target: envServer,
+                    changeOrigin: true,
+                    secure: envServer.startsWith('https'),
+                  },
+                  '/auth-external': {
+                    target: envServer,
+                    changeOrigin: true,
+                    secure: envServer.startsWith('https'),
+                  },
+                  '/api/ws': {
+                    target: envServer.replace(/^http/i, 'ws'),
+                    ws: true,
+                    rewriteWsOrigin: true,
+                    secure: envServer.startsWith('https'),
+                  },
+                }
+              : config.server?.proxy,
           },
           build: {
             ...config.build,

@@ -1,6 +1,6 @@
 /*
  * CloudBeaver - Cloud Database Manager
- * Copyright (C) 2020-2026 DBeaver Corp and others
+ * Copyright (C) 2020-2025 DBeaver Corp and others
  *
  * Licensed under the Apache License, Version 2.0.
  * you may not use this file except in compliance with the License.
@@ -9,7 +9,8 @@ import { computed, observable, runInAction } from 'mobx';
 import { observer } from 'mobx-react-lite';
 import { useMemo, useState } from 'react';
 
-import { ColoredContainer, Group, type IProperty, PropertiesTable, s, useAutoLoad, useExecutor, useS } from '@cloudbeaver/core-blocks';
+import { ColoredContainer, Group, type IProperty, PropertiesTable, s, useAutoLoad, useExecutor, useResource, useS } from '@cloudbeaver/core-blocks';
+import { DBDriverResource } from '@cloudbeaver/core-connections';
 import { type TabContainerPanelComponent, useTab } from '@cloudbeaver/core-ui';
 import { uuid } from '@cloudbeaver/core-utils';
 
@@ -17,7 +18,6 @@ import styles from './DriverProperties.module.css';
 import { getConnectionFormDriverPropertiesPart } from './getConnectionFormDriverPropertiesPart.js';
 import type { IConnectionFormProps } from '../IConnectionFormState.js';
 import { getConnectionFormOptionsPart } from '../Options/getConnectionFormOptionsPart.js';
-import { useDriverProperties } from './useDriverProperties.js';
 
 export const DriverProperties: TabContainerPanelComponent<IConnectionFormProps> = observer(function DriverProperties({ tabId, formState }) {
   const { selected } = useTab(tabId);
@@ -58,12 +58,15 @@ export const DriverProperties: TabContainerPanelComponent<IConnectionFormProps> 
     ],
   });
 
-  const propertiesState = useDriverProperties({ formState, config: optionsPart.state, selected });
+  const driver = useResource(DriverProperties, DBDriverResource, {
+    key: (selected && optionsPart.state.driverId) || null,
+    includes: ['includeDriverProperties'] as const,
+  });
 
   runInAction(() => {
-    if (propertiesState.properties) {
+    if (driver.data) {
       for (const key of Object.keys(driverPropertiesPart.state)) {
-        if (propertiesState.properties.some(property => property.id === key) || state.propertiesList.some(property => property.key === key)) {
+        if (driver.data.driverProperties.some(property => property.id === key) || state.propertiesList.some(property => property.key === key)) {
           continue;
         }
 
@@ -76,8 +79,8 @@ export const DriverProperties: TabContainerPanelComponent<IConnectionFormProps> 
     () =>
       computed<IProperty[]>(() => [
         ...state.propertiesList,
-        ...(propertiesState.properties
-          ? propertiesState.properties.map<IProperty>(property => ({
+        ...(driver.data?.driverProperties
+          ? driver.data.driverProperties.map<IProperty>(property => ({
               id: property.id!,
               key: property.id!,
               keyPlaceholder: property.id,
@@ -89,11 +92,10 @@ export const DriverProperties: TabContainerPanelComponent<IConnectionFormProps> 
             }))
           : []),
       ]),
-    [propertiesState.properties],
+    [driver.data],
   );
 
   useAutoLoad(DriverProperties, driverPropertiesPart, selected);
-  useAutoLoad(DriverProperties, propertiesState, selected, undefined, true);
 
   return (
     <ColoredContainer className={s(style, { coloredContainer: true })} parent>

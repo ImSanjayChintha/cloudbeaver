@@ -1531,7 +1531,7 @@ __metadata:
     mobx-react-lite: "npm:^4"
     react: "npm:^19"
     react-dom: "npm:^19"
-    react-hotkeys-hook: "npm:^5"
+    react-hotkeys-hook: "npm:5.1.0"
     react-minisearch: "npm:^7"
     rimraf: "npm:^6"
     subscript: "npm:^9"
@@ -2313,11 +2313,12 @@ __metadata:
     fast-deep-equal: "npm:^3"
     md5: "npm:^2"
     mobx: "npm:^6"
-    modern-screenshot: "npm:4.6.8"
+    modern-screenshot: "npm:^4"
     rimraf: "npm:^6"
     tslib: "npm:^2"
     typescript: "npm:^5"
     underscore: "npm:^1"
+    uuid: "npm:^14"
     vitest: "npm:^4"
     whatwg-mimetype: "npm:^5"
     zod: "npm:^4"
@@ -2636,9 +2637,8 @@ __metadata:
     "@codemirror/lang-sql": "npm:^6"
     "@codemirror/lang-xml": "npm:^6"
     "@codemirror/language": "npm:^6"
-    "@codemirror/lint": "npm:^6"
     "@codemirror/merge": "npm:^6"
-    "@codemirror/search": "npm:6.6.0"
+    "@codemirror/search": "npm:^6"
     "@codemirror/state": "npm:^6"
     "@codemirror/view": "npm:^6"
     "@dbeaver/ui-kit": "workspace:*"
@@ -2692,7 +2692,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@cloudbeaver/plugin-connection-network-handlers@workspace:*, @cloudbeaver/plugin-connection-network-handlers@workspace:packages/plugin-connection-network-handlers":
+"@cloudbeaver/plugin-connection-network-handlers@workspace:packages/plugin-connection-network-handlers":
   version: 0.0.0-use.local
   resolution: "@cloudbeaver/plugin-connection-network-handlers@workspace:packages/plugin-connection-network-handlers"
   dependencies:
@@ -2746,7 +2746,6 @@ __metadata:
     "@cloudbeaver/core-ui": "workspace:*"
     "@cloudbeaver/core-utils": "workspace:*"
     "@cloudbeaver/core-view": "workspace:*"
-    "@cloudbeaver/plugin-connections": "workspace:*"
     "@cloudbeaver/plugin-navigation-tree": "workspace:*"
     "@cloudbeaver/tsconfig": "workspace:*"
     "@dbeaver/js-helpers": "workspace:*"
@@ -3043,7 +3042,6 @@ __metadata:
     "@cloudbeaver/core-blocks": "workspace:*"
     "@cloudbeaver/core-browser": "workspace:*"
     "@cloudbeaver/core-cli": "workspace:*"
-    "@cloudbeaver/core-connections": "workspace:*"
     "@cloudbeaver/core-data-context": "workspace:*"
     "@cloudbeaver/core-di": "workspace:*"
     "@cloudbeaver/core-dialogs": "workspace:*"
@@ -3105,7 +3103,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@cloudbeaver/plugin-data-viewer-references@workspace:*, @cloudbeaver/plugin-data-viewer-references@workspace:packages/plugin-data-viewer-references":
+"@cloudbeaver/plugin-data-viewer-references@workspace:packages/plugin-data-viewer-references":
   version: 0.0.0-use.local
   resolution: "@cloudbeaver/plugin-data-viewer-references@workspace:packages/plugin-data-viewer-references"
   dependencies:
@@ -3465,7 +3463,6 @@ __metadata:
     "@cloudbeaver/plugin-navigation-tree": "workspace:*"
     "@cloudbeaver/plugin-object-viewer-nav-tree-link": "workspace:*"
     "@cloudbeaver/plugin-sql-editor": "workspace:*"
-    "@cloudbeaver/plugin-sql-editor-execution-plan": "workspace:*"
     "@cloudbeaver/plugin-sql-editor-navigation-tab-script": "workspace:*"
     "@cloudbeaver/plugin-top-app-bar": "workspace:*"
     "@cloudbeaver/tsconfig": "workspace:*"
@@ -3578,7 +3575,6 @@ __metadata:
     "@cloudbeaver/core-authentication": "workspace:*"
     "@cloudbeaver/core-blocks": "workspace:*"
     "@cloudbeaver/core-cli": "workspace:*"
-    "@cloudbeaver/core-connections": "workspace:*"
     "@cloudbeaver/core-di": "workspace:*"
     "@cloudbeaver/core-events": "workspace:*"
     "@cloudbeaver/core-executor": "workspace:*"
@@ -3850,7 +3846,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@cloudbeaver/plugin-project-info@workspace:*, @cloudbeaver/plugin-project-info@workspace:packages/plugin-project-info":
+"@cloudbeaver/plugin-project-info@workspace:packages/plugin-project-info":
   version: 0.0.0-use.local
   resolution: "@cloudbeaver/plugin-project-info@workspace:packages/plugin-project-info"
   dependencies:
@@ -4113,7 +4109,6 @@ __metadata:
     "@cloudbeaver/plugin-browser": "workspace:*"
     "@cloudbeaver/plugin-codemirror6": "workspace:*"
     "@cloudbeaver/plugin-connection-custom": "workspace:*"
-    "@cloudbeaver/plugin-connection-network-handlers": "workspace:*"
     "@cloudbeaver/plugin-connection-preferences": "workspace:*"
     "@cloudbeaver/plugin-connection-search": "workspace:*"
     "@cloudbeaver/plugin-connection-view": "workspace:*"
@@ -4125,7 +4120,6 @@ __metadata:
     "@cloudbeaver/plugin-data-spreadsheet-new": "workspace:*"
     "@cloudbeaver/plugin-data-viewer": "workspace:*"
     "@cloudbeaver/plugin-data-viewer-conditional-formatting": "workspace:*"
-    "@cloudbeaver/plugin-data-viewer-references": "workspace:*"
     "@cloudbeaver/plugin-data-viewer-request-query-viewer": "workspace:*"
     "@cloudbeaver/plugin-data-viewer-result-set-grouping": "workspace:*"
     "@cloudbeaver/plugin-data-viewer-result-trace-details": "workspace:*"
@@ -4143,12 +4137,10 @@ __metadata:
     "@cloudbeaver/plugin-navigation-tree": "workspace:*"
     "@cloudbeaver/plugin-navigation-tree-filters": "workspace:*"
     "@cloudbeaver/plugin-navigation-tree-rm": "workspace:*"
-    "@cloudbeaver/plugin-network-handlers": "workspace:*"
     "@cloudbeaver/plugin-object-viewer": "workspace:*"
     "@cloudbeaver/plugin-object-viewer-nav-tree-link": "workspace:*"
     "@cloudbeaver/plugin-product": "workspace:*"
     "@cloudbeaver/plugin-product-information-administration": "workspace:*"
-    "@cloudbeaver/plugin-project-info": "workspace:*"
     "@cloudbeaver/plugin-projects": "workspace:*"
     "@cloudbeaver/plugin-resource-manager": "workspace:*"
     "@cloudbeaver/plugin-resource-manager-administration": "workspace:*"
@@ -4163,7 +4155,6 @@ __metadata:
     "@cloudbeaver/plugin-settings-panel": "workspace:*"
     "@cloudbeaver/plugin-sql-async-task-confirmation": "workspace:^"
     "@cloudbeaver/plugin-sql-editor": "workspace:*"
-    "@cloudbeaver/plugin-sql-editor-execution-plan": "workspace:*"
     "@cloudbeaver/plugin-sql-editor-navigation-tab": "workspace:*"
     "@cloudbeaver/plugin-sql-editor-navigation-tab-script": "workspace:*"
     "@cloudbeaver/plugin-sql-editor-new": "workspace:*"
@@ -4341,7 +4332,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@cloudbeaver/plugin-sql-editor-execution-plan@workspace:*, @cloudbeaver/plugin-sql-editor-execution-plan@workspace:packages/plugin-sql-editor-execution-plan":
+"@cloudbeaver/plugin-sql-editor-execution-plan@workspace:packages/plugin-sql-editor-execution-plan":
   version: 0.0.0-use.local
   resolution: "@cloudbeaver/plugin-sql-editor-execution-plan@workspace:packages/plugin-sql-editor-execution-plan"
   dependencies:
@@ -4541,7 +4532,7 @@ __metadata:
     "@cloudbeaver/plugin-sql-editor-codemirror": "workspace:*"
     "@cloudbeaver/tsconfig": "workspace:*"
     "@dbeaver/cli": "workspace:*"
-    "@dbeaver/js-helpers": "workspace:*"
+    "@dbeaver/js-helpers": "workspace:^"
     "@dbeaver/react-tests": "workspace:*"
     "@types/react": "npm:^19"
     mobx: "npm:^6"
@@ -4929,6 +4920,7 @@ __metadata:
     react: "npm:^19"
     react-dom: "npm:^19"
     rimraf: "npm:^6"
+    sass: "npm:^1"
     tailwindcss: "npm:4.0.7"
     tslib: "npm:^2"
     typescript: "npm:^5"
@@ -5116,7 +5108,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@codemirror/lint@npm:^6, @codemirror/lint@npm:^6.0.0":
+"@codemirror/lint@npm:^6.0.0":
   version: 6.9.6
   resolution: "@codemirror/lint@npm:6.9.6"
   dependencies:
@@ -5140,14 +5132,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@codemirror/search@npm:6.6.0":
-  version: 6.6.0
-  resolution: "@codemirror/search@npm:6.6.0"
+"@codemirror/search@npm:^6":
+  version: 6.7.1
+  resolution: "@codemirror/search@npm:6.7.1"
   dependencies:
     "@codemirror/state": "npm:^6.0.0"
     "@codemirror/view": "npm:^6.37.0"
     crelt: "npm:^1.0.5"
-  checksum: 10c0/dacb6dbf94dbc4513b681ea2ea215b5771b478bc940c88e52976b7981dc135b3f17cfcb1e3e929579078f334b42e91bdfee89b9ec874638ddaf82f87cefa0de2
+  checksum: 10c0/2930c4139340da4b52f217dc0a7040e36aa122279911894ebb06c5ea7364d91e73c8e195db5610caa9474ef45a99552ad944a416fa9c381a336f1f39bf0e71ad
   languageName: node
   linkType: hard
 
@@ -5207,7 +5199,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@dbeaver/js-helpers@workspace:*, @dbeaver/js-helpers@workspace:common-typescript/@dbeaver/js-helpers":
+"@dbeaver/js-helpers@workspace:*, @dbeaver/js-helpers@workspace:^, @dbeaver/js-helpers@workspace:common-typescript/@dbeaver/js-helpers":
   version: 0.0.0-use.local
   resolution: "@dbeaver/js-helpers@workspace:common-typescript/@dbeaver/js-helpers"
   dependencies:
@@ -15989,10 +15981,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"modern-screenshot@npm:4.6.8":
-  version: 4.6.8
-  resolution: "modern-screenshot@npm:4.6.8"
-  checksum: 10c0/e394a88b60cfb9ca0d3a38afff33eb9063345bb6a59d44e7c663e42c5af4c88aabdbe989ebe9e17b4d380520e8c8e9b9f435e17684246b42e72f6b931d34d166
+"modern-screenshot@npm:^4":
+  version: 4.7.0
+  resolution: "modern-screenshot@npm:4.7.0"
+  checksum: 10c0/9c5fbe4f4c73d3dcf0ba7fb76c1671ad148fdedffc84700e0b8ca1c1640a6ab1930718ae1424b0a6517b98d8f18c898ea0e62ee0ca57a25bfce7b914df721a63
   languageName: node
   linkType: hard
 
@@ -17143,11 +17135,11 @@ __metadata:
 
 "react-data-grid@file:./artifacts::locator=%40dbeaver%2Freact-data-grid%40workspace%3Acommon-react%2F%40dbeaver%2Freact-data-grid":
   version: 7.0.0-beta.59
-  resolution: "react-data-grid@file:./artifacts#./artifacts::hash=9473b2&locator=%40dbeaver%2Freact-data-grid%40workspace%3Acommon-react%2F%40dbeaver%2Freact-data-grid"
+  resolution: "react-data-grid@file:./artifacts#./artifacts::hash=ac99a1&locator=%40dbeaver%2Freact-data-grid%40workspace%3Acommon-react%2F%40dbeaver%2Freact-data-grid"
   peerDependencies:
     react: ^19.2
     react-dom: ^19.2
-  checksum: 10c0/a9b4676d7710ff1972bf8043bbc002b039deab561ba5d443811318dc9a81fe2bc0b1637583531ce3be905326018a10101f435a7cf42dcda3be055ba684dfc1bc
+  checksum: 10c0/8c9324b56e03be41197e139135fb09ed736c107713bcab0d06f7f1c3ea8104810e6adb9c8f9b1de5673a56f75cf3e6540b54ca53d3a957c698489d281e7c71ee
   languageName: node
   linkType: hard
 
@@ -17223,6 +17215,16 @@ __metadata:
   languageName: node
   linkType: hard
 
+"react-hotkeys-hook@npm:5.1.0":
+  version: 5.1.0
+  resolution: "react-hotkeys-hook@npm:5.1.0"
+  peerDependencies:
+    react: ">=16.8.0"
+    react-dom: ">=16.8.0"
+  checksum: 10c0/99df6d3c305b139ac7afd073b58575961bf30a819fb23e8f1251b1b3a9f1c7662737f8b6266e3fc42bd5bdfdaca81aa1e019613f95f9a6313267de265e45836d
+  languageName: node
+  linkType: hard
+
 "react-hotkeys-hook@npm:^4.6.1":
   version: 4.6.2
   resolution: "react-hotkeys-hook@npm:4.6.2"
@@ -17230,16 +17232,6 @@ __metadata:
     react: ">=16.8.1"
     react-dom: ">=16.8.1"
   checksum: 10c0/ef30c49260f47972acea37f3d2cae4de871a6f65bd25ebe0d266586ccf6fb495ed44ba78296dbeed82f3493b1dec8bde5df63e6f0f9a4f99697394e512049f84
-  languageName: node
-  linkType: hard
-
-"react-hotkeys-hook@npm:^5":
-  version: 5.3.3
-  resolution: "react-hotkeys-hook@npm:5.3.3"
-  peerDependencies:
-    react: ">=16.8.0"
-    react-dom: ">=16.8.0"
-  checksum: 10c0/311f3b749cdd5ba20832fb2ea97cd94248f25ebe8417f0da2a76be7a2ca0fa94dfd2fe9eb1d399f41305f65937690825d167708f5d5c27652cb90a97ce0dbf06
   languageName: node
   linkType: hard
 
@@ -18091,6 +18083,23 @@ __metadata:
   version: 2.1.2
   resolution: "safer-buffer@npm:2.1.2"
   checksum: 10c0/7e3c8b2e88a1841c9671094bbaeebd94448111dd90a81a1f606f3f67708a6ec57763b3b47f06da09fc6054193e0e6709e77325415dc8422b04497a8070fa02d4
+  languageName: node
+  linkType: hard
+
+"sass@npm:^1":
+  version: 1.101.6
+  resolution: "sass@npm:1.101.6"
+  dependencies:
+    "@parcel/watcher": "npm:^2.4.1"
+    chokidar: "npm:^5.0.0"
+    immutable: "npm:^5.1.5"
+    source-map-js: "npm:>=0.6.2 <2.0.0"
+  dependenciesMeta:
+    "@parcel/watcher":
+      optional: true
+  bin:
+    sass: sass.js
+  checksum: 10c0/975e5b2622549ca29a0051f4cffe68863467571735ae995139d7545539932292eeeb9ca41fdf11ed2d8598e133d8d926f60671ecf45e4f3961025fb53700f25f
   languageName: node
   linkType: hard
 

@@ -5,23 +5,72 @@
  * Licensed under the Apache License, Version 2.0.
  * you may not use this file except in compliance with the License.
  */
+
 /// <reference types="node" />
+
+import { fileURLToPath } from 'node:url';
+
 import { defineConfig, UserConfig } from 'vite';
 
 import { baseConfigurationPlugin } from '@cloudbeaver/product-base';
 
 import packageJson from './package.json';
 
+/** Default API backend for local Vite; override with `$env:server="https://..."` (PowerShell). */
+const DEFAULT_API_SERVER = 'https://cloudbeaver-25227474681.europe-southwest1.run.app';
+
+function toWsTarget(httpTarget: string): string {
+  return httpTarget.replace(/^http/i, 'ws');
+}
+
 export default defineConfig(
-  ({ mode }): UserConfig => ({
-    /*
-      Fixes https://github.com/dbeaver/cloudbeaver/issues/3308
-      ROOT_URI approach for assets doesn't work well when we serve our application not from a root folder. 
-      In that case inner Vite asset handling system add indices to CSS files using absolute path ignoring 
-      injected ROOT_URI. When using relative path in base property, we ask Vite to generate paths relatively 
-      to each file https://vite.dev/guide/build#public-base-path. 
-    */
-    base: './',
-    plugins: [baseConfigurationPlugin(mode, packageJson)],
-  }),
+  ({ mode }): UserConfig => {
+    const apiServer = (process.env['server'] || DEFAULT_API_SERVER).replace(/\/$/, '');
+
+    return {
+      base: './',
+
+      resolve: {
+        alias: [
+          {
+            find: '@cloudbeaver/core-blocks/module',
+            replacement: fileURLToPath(new URL('../core-blocks/src/module.ts', import.meta.url)),
+          },
+          {
+            find: '@cloudbeaver/core-blocks',
+            replacement: fileURLToPath(new URL('../core-blocks/src/index.ts', import.meta.url)),
+          },
+        ],
+      },
+
+      plugins: [
+        baseConfigurationPlugin(mode, packageJson),
+      ],
+
+      server: {
+        port: 8080,
+
+        proxy: {
+          '/api': {
+            target: apiServer,
+            changeOrigin: true,
+            secure: true,
+          },
+
+          '/api/ws': {
+            target: toWsTarget(apiServer),
+            ws: true,
+            changeOrigin: true,
+            secure: true,
+          },
+
+          '/auth-external': {
+            target: apiServer,
+            changeOrigin: true,
+            secure: true,
+          },
+        },
+      },
+    };
+  },
 );

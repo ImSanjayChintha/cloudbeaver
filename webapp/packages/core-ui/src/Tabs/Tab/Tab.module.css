@@ -28,7 +28,7 @@
   }
 
   &:not(:global([aria-selected='true'])) {
-    background-color: transparent;
+    background-color: transparent !important;
   }
 }
 

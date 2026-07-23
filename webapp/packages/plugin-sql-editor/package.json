@@ -5,6 +5,7 @@
     "./lib/module.js",
     "./lib/index.js",
     "src/**/*.css",
+    "src/**/*.scss",
     "public/**/*"
   ],
   "version": "0.1.0",
@@ -46,7 +47,7 @@
     "@cloudbeaver/plugin-navigation-tabs": "workspace:*",
     "@cloudbeaver/plugin-script-export": "workspace:*",
     "@cloudbeaver/plugin-sql-editor-codemirror": "workspace:*",
-    "@dbeaver/js-helpers": "workspace:*",
+    "@dbeaver/js-helpers": "workspace:^",
     "mobx": "^6",
     "mobx-react-lite": "^4",
     "react": "^19",

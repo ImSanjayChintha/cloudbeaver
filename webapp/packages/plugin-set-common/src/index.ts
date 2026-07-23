@@ -40,9 +40,7 @@ import coreSupport from '@cloudbeaver/core-support/module';
 import coreView from '@cloudbeaver/core-view/module';
 import coreServerNotifications from '@cloudbeaver/core-server-notifications/module';
 import coreSessionActions from '@cloudbeaver/core-session-actions/module';
-import pluginNetworkHandlers from '@cloudbeaver/plugin-network-handlers/module';
 
-import pluginConnectionNetworkHandlers from '@cloudbeaver/plugin-connection-network-handlers/module';
 import pluginAdministration from '@cloudbeaver/plugin-administration/module';
 import pluginAppLogo from '@cloudbeaver/plugin-app-logo/module';
 import pluginAppLogoAdministration from '@cloudbeaver/plugin-app-logo-administration/module';
@@ -90,7 +88,6 @@ import pluginSettingsMenu from '@cloudbeaver/plugin-settings-menu/module';
 import pluginSettingsMenuAdministration from '@cloudbeaver/plugin-settings-menu-administration/module';
 import pluginSettingsPanel from '@cloudbeaver/plugin-settings-panel/module';
 import pluginSqlEditor from '@cloudbeaver/plugin-sql-editor/module';
-import pluginSqlEditorExecutionPlan from '@cloudbeaver/plugin-sql-editor-execution-plan/module';
 import pluginSqlEditorNavigationTab from '@cloudbeaver/plugin-sql-editor-navigation-tab/module';
 import pluginSqlEditorNavigationTabScript from '@cloudbeaver/plugin-sql-editor-navigation-tab-script/module';
 import pluginSqlEditorNew from '@cloudbeaver/plugin-sql-editor-new/module';
@@ -115,8 +112,6 @@ import pluginDataViewerConditionalFormatting from '@cloudbeaver/plugin-data-view
 import pluginConnectionView from '@cloudbeaver/plugin-connection-view/module';
 import pluginConnectionPreferences from '@cloudbeaver/plugin-connection-preferences/module';
 import pluginScriptExport from '@cloudbeaver/plugin-script-export/module';
-import pluginProjectInfo from '@cloudbeaver/plugin-project-info/module';
-import pluginDataViewerReferences from '@cloudbeaver/plugin-data-viewer-references/module';
 
 const core = [
   coreRouting, // important, should be first because the router starts in load phase first after all plugins register phase
@@ -179,7 +174,6 @@ export const commonSet = [
   pluginObjectViewer,
   pluginScriptExport,
   pluginSqlEditor,
-  pluginSqlEditorExecutionPlan,
   pluginSqlEditorNavigationTab,
   pluginSqlEditorScreen,
   pluginSqlEditorNew,
@@ -229,8 +223,4 @@ export const commonSet = [
   pluginDataViewerConditionalFormatting,
   pluginConnectionView,
   pluginConnectionPreferences,
-  pluginProjectInfo,
-  pluginNetworkHandlers,
-  pluginConnectionNetworkHandlers,
-  pluginDataViewerReferences,
 ];

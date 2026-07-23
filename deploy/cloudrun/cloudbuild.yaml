@@ -1,0 +1,77 @@
+# Google Cloud Build pipeline for CorexStack CloudBeaver.
+#
+# Builds the overlay image, pushes it to Artifact Registry, and deploys to Cloud Run.
+#
+# Submit from the repo root (apps/cloudbeaver):
+#   gcloud builds submit --config deploy/cloudrun/cloudbuild.yaml \
+#     --substitutions=_REGION=europe-southwest1,_SERVICE=corexstack-cloudbeaver,_REPO=corexstack,_CB_VERSION=26.1.3
+#
+# Requires (one-time), see deploy/cloudrun/README.md:
+#   - Artifact Registry repo `${_REPO}` in `${_REGION}`
+#   - APIs enabled: run, cloudbuild, artifactregistry
+#   - Cloud Build SA: roles/run.admin + roles/iam.serviceAccountUser
+
+substitutions:
+  _REGION: europe-southwest1
+  _SERVICE: corexstack-cloudbeaver
+  _REPO: corexstack
+  _CB_VERSION: '26.1.3'
+  _CB_SERVER_NAME: CoreXStack CloudBeaver
+
+options:
+  machineType: E2_HIGHCPU_8
+  logging: CLOUD_LOGGING_ONLY
+
+images:
+  - '${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/${_SERVICE}:${BUILD_ID}'
+  - '${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/${_SERVICE}:latest'
+
+steps:
+  # 1. Build the image (context = repo root so server GraphQL schemas are available)
+  - id: build
+    name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - --file=deploy/cloudrun/Dockerfile
+      - --build-arg=CB_VERSION=${_CB_VERSION}
+      - --tag=${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/${_SERVICE}:${BUILD_ID}
+      - --tag=${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/${_SERVICE}:latest
+      - .
+
+  # 2. Push both tags
+  - id: push
+    name: gcr.io/cloud-builders/docker
+    args:
+      - push
+      - --all-tags
+      - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/${_SERVICE}
+
+  # 3. Deploy to Cloud Run (creates/updates `corexstack-cloudbeaver`)
+  - id: deploy
+    name: gcr.io/google.com/cloudsdktool/cloud-sdk
+    entrypoint: bash
+    args:
+      - -c
+      - |
+        set -euo pipefail
+        gcloud run deploy "${_SERVICE}" \
+          --image="${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/${_SERVICE}:${BUILD_ID}" \
+          --region="${_REGION}" \
+          --platform=managed \
+          --port=8080 \
+          --allow-unauthenticated \
+          --execution-environment=gen2 \
+          --cpu=2 \
+          --memory=2Gi \
+          --cpu-boost \
+          --min-instances=1 \
+          --max-instances=1 \
+          --timeout=3600 \
+          --set-env-vars="CLOUDBEAVER_WEB_SERVER_PORT=8080,CB_SERVER_NAME=${_CB_SERVER_NAME}"
+        SERVICE_URL="$$(gcloud run services describe "${_SERVICE}" --region="${_REGION}" --format='value(status.url)')"
+        gcloud run services update "${_SERVICE}" \
+          --region="${_REGION}" \
+          --update-env-vars="CB_SERVER_URL=$${SERVICE_URL}/"
+        echo "Deployed: $${SERVICE_URL}"
+
+timeout: 2400s
