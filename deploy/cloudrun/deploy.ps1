@@ -4,8 +4,9 @@
 #   .\deploy\cloudrun\deploy.ps1
 #   .\deploy\cloudrun\deploy.ps1 -ProjectId my-gcp-project -CbVersion 26.1.3
 #
+# Prefer the repo-root cloudbuild.yaml (GitHub trigger uses the same file).
 # Prerequisites: gcloud CLI authenticated (`gcloud auth login`) and
-# one-time GCP setup from README.md.
+# one-time GCP setup from deploy/cloudrun/README.md.
 
 [CmdletBinding()]
 param(
@@ -29,25 +30,26 @@ if (-not $ProjectId -or $ProjectId -eq '(unset)') {
   throw 'Set -ProjectId or run: gcloud config set project YOUR_PROJECT_ID'
 }
 
+$shortSha = (git rev-parse --short HEAD 2>$null)
+if (-not $shortSha) {
+  $shortSha = 'manual'
+}
+
 Write-Host "Project : $ProjectId"
 Write-Host "Region  : $Region"
 Write-Host "Service : $Service"
 Write-Host "Image   : $Region-docker.pkg.dev/$ProjectId/$Repo/$Service"
+Write-Host "Tag     : $shortSha"
 Write-Host "CB base : dbeaver/cloudbeaver:$CbVersion"
 Write-Host ""
 
 gcloud config set project $ProjectId | Out-Null
 
-$substitutions = @(
-  "_REGION=$Region",
-  "_SERVICE=$Service",
-  "_REPO=$Repo",
-  "_CB_VERSION=$CbVersion",
-  "_CB_SERVER_NAME=$CbServerName"
-) -join ','
+# Quote the whole substitutions string — PowerShell splits unquoted commas into args.
+$substitutions = "_REGION=$Region,_SERVICE=$Service,_REPO=$Repo,_CB_VERSION=$CbVersion,_CB_SERVER_NAME=$CbServerName,SHORT_SHA=$shortSha"
 
 gcloud builds submit `
-  --config deploy/cloudrun/cloudbuild.yaml `
+  --config cloudbuild.yaml `
   --substitutions $substitutions
 
 if ($LASTEXITCODE -ne 0) {

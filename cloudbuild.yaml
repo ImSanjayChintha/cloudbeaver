@@ -1,0 +1,89 @@
+# Cloud Build → Artifact Registry → Cloud Run (GitHub trigger)
+#
+# Configure this file as the build config on a Cloud Build trigger whose
+# source is the cloudbeaver repo (working directory = repo root).
+#
+# Trigger setup (Console → Cloud Build → Triggers):
+#   - Event: Push to branch (e.g. main / master)
+#   - Source: cloudbeaver GitHub repo
+#   - Configuration: Cloud Build configuration file
+#   - Location: /cloudbuild.yaml   (or cloudbuild.yaml at repo root)
+#   - Substitution variables (optional — defaults below are fine):
+#       _REGION, _SERVICE, _REPO, _CB_VERSION, _CB_SERVER_NAME
+#
+# Manual submit from repo root (PowerShell: quote substitutions):
+#   gcloud builds submit --config=cloudbuild.yaml
+#   gcloud builds submit --config=cloudbuild.yaml `
+#     --substitutions="_CB_VERSION=26.1.3"
+#
+# One-time GCP: Artifact Registry repo `corexstack`, Cloud Build SA with
+# roles/run.admin + roles/iam.serviceAccountUser (same as frontend/backend).
+
+substitutions:
+  _REGION: europe-southwest1
+  _SERVICE: corexstack-cloudbeaver
+  _REPO: corexstack
+  _CB_VERSION: "26.1.3"
+  _CB_SERVER_NAME: CoreXStack CloudBeaver
+
+options:
+  machineType: E2_HIGHCPU_8
+  logging: CLOUD_LOGGING_ONLY
+
+steps:
+  - name: gcr.io/cloud-builders/docker
+    id: build
+    args:
+      - build
+      - --build-arg
+      - CB_VERSION=${_CB_VERSION}
+      - -t
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/${_SERVICE}:$SHORT_SHA
+      - -t
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/${_SERVICE}:latest
+      - .
+
+  - name: gcr.io/cloud-builders/docker
+    id: push
+    waitFor: [build]
+    args:
+      - push
+      - --all-tags
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/${_SERVICE}
+
+  - name: gcr.io/google.com/cloudsdktool/cloud-sdk
+    id: deploy
+    waitFor: [push]
+    entrypoint: bash
+    args:
+      - -c
+      - |
+        set -euo pipefail
+        # H2 is local to the instance — keep max-instances=1 unless you move
+        # CloudBeaver's metadata DB to Cloud SQL / Postgres.
+        gcloud run deploy ${_SERVICE} \
+          --image=${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/${_SERVICE}:$SHORT_SHA \
+          --region=${_REGION} \
+          --platform=managed \
+          --port=8080 \
+          --allow-unauthenticated \
+          --execution-environment=gen2 \
+          --cpu=2 \
+          --memory=2Gi \
+          --cpu-boost \
+          --min-instances=1 \
+          --max-instances=1 \
+          --timeout=3600 \
+          --set-env-vars="CLOUDBEAVER_WEB_SERVER_PORT=8080,CB_SERVER_NAME=${_CB_SERVER_NAME},CLOUDBEAVER_BIND_SESSION_TO_IP=false"
+        SERVICE_URL="$$(gcloud run services describe ${_SERVICE} --region=${_REGION} --format='value(status.url)')"
+        gcloud run services update ${_SERVICE} \
+          --region=${_REGION} \
+          --update-env-vars="CB_SERVER_URL=$${SERVICE_URL}/"
+        echo "Deployed: $${SERVICE_URL}"
+        echo "Point frontend _CLOUDBEAVER_URL and backend _CLOUDBEAVER_GQL_URL / _CB_SERVER_URL at this host."
+
+images:
+  - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/${_SERVICE}:$SHORT_SHA
+  - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/${_SERVICE}:latest
+
+timeout: 2400s

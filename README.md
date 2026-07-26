@@ -20,6 +20,15 @@ It is free to use and open-source (licensed under [Apache 2](https://github.com/
 - [Official Docker repository](https://hub.docker.com/r/dbeaver/cloudbeaver)
 - [Deployment instructions](https://github.com/dbeaver/cloudbeaver/wiki/CloudBeaver-Deployment)
 
+## CorexStack — Google Cloud Run
+
+Repo-root files for GitHub → Cloud Build triggers:
+
+- [`Dockerfile`](./Dockerfile) — custom web overlay on `dbeaver/cloudbeaver`
+- [`cloudbuild.yaml`](./cloudbuild.yaml) — build, push, deploy `corexstack-cloudbeaver`
+
+See [`deploy/cloudrun/README.md`](./deploy/cloudrun/README.md) for trigger substitutions and one-time GCP setup.
+
 ## Demo server
 
 You can see a live demo of CloudBeaver server here: https://demo.cloudbeaver.io  

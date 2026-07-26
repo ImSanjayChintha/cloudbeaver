@@ -1,5 +1,6 @@
 # Keep the Cloud Build upload small & fast.
 # Docker context is the repo root: needs webapp/ + server GraphQL schemas.
+# Trigger config: cloudbuild.yaml + Dockerfile at repo root.
 
 .git
 .github
@@ -37,3 +38,4 @@ webapp/.yarn/install-state.gz
 **/*.md
 !deploy/cloudrun/README.md
 !webapp/readme.md
+!README.md
