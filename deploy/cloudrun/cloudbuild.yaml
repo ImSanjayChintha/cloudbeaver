@@ -2,9 +2,12 @@
 #
 # Builds the overlay image, pushes it to Artifact Registry, and deploys to Cloud Run.
 #
-# Submit from the repo root (apps/cloudbeaver):
-#   gcloud builds submit --config deploy/cloudrun/cloudbuild.yaml \
-#     --substitutions=_REGION=europe-southwest1,_SERVICE=corexstack-cloudbeaver,_REPO=corexstack,_CB_VERSION=26.1.3
+# Submit from the repo root (apps/cloudbeaver).
+# PowerShell: quote --substitutions (commas are argument separators otherwise).
+#   gcloud builds submit --config deploy/cloudrun/cloudbuild.yaml `
+#     --substitutions="_REGION=europe-southwest1,_SERVICE=corexstack-cloudbeaver,_REPO=corexstack,_CB_VERSION=26.1.3"
+# Or rely on defaults below:
+#   gcloud builds submit --config deploy/cloudrun/cloudbuild.yaml
 #
 # Requires (one-time), see deploy/cloudrun/README.md:
 #   - Artifact Registry repo `${_REPO}` in `${_REGION}`

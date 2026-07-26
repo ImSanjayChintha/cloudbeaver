@@ -72,7 +72,7 @@ Or:
 ```powershell
 gcloud builds submit `
   --config deploy/cloudrun/cloudbuild.yaml `
-  --substitutions=_REGION=europe-southwest1,_SERVICE=corexstack-cloudbeaver,_REPO=corexstack,_CB_VERSION=26.1.3
+  --substitutions="_REGION=europe-southwest1,_SERVICE=corexstack-cloudbeaver,_REPO=corexstack,_CB_VERSION=26.1.3"
 ```
 
 This builds the image, pushes `:latest` + `:<build-id>`, and updates the
