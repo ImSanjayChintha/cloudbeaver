@@ -18,7 +18,6 @@
 }
 
 .actions {
-  display: flex;
-  flex-direction: row;
-  overflow-x: auto;
+  /* CoreXStack: hide navigator toolbar icons in SQL Console embed */
+  display: none;
 }

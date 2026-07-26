@@ -5,3 +5,8 @@ header:has(.dbv-kit-menubar),
 [class*='topMenuBar'] {
   display: none !important;
 }
+
+/* Navigator tree toolbar above Shared (settings, sync, create, collapse, refresh) */
+[class*='ElementsTreeTools'][class*='actions'] {
+  display: none !important;
+}
