@@ -468,7 +468,11 @@ export class NavTreeResource extends CachedMapResource<string, string[], Record<
   }
 
   async preloadParents(nodeId: string): Promise<boolean> {
-    if (!this.navNodeInfoResource.has(nodeId) && nodeId !== ROOT_NODE_PATH) {
+    // Root has no parents. Never invent "" via getPathParents("node://").
+    if (nodeId === ROOT_NODE_PATH) {
+      return true;
+    }
+    if (!this.navNodeInfoResource.has(nodeId)) {
       await this.navNodeInfoResource.loadNodeParents(nodeId);
     }
     const parents = this.navNodeInfoResource.getParents(nodeId);

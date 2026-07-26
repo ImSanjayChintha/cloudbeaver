@@ -11,5 +11,11 @@ import { getPathParts } from './getPathParts.js';
 export function getPathParents(path: string): string[] {
   const parts = getPathParts(path);
 
-  return parts.map((_, i, array) => createPath(...array.slice(0, i))).filter(parent => parent !== path);
+  // Exclude empty segments. For ROOT_NODE_PATH "node://", createPath() on the
+  // zero-length prefix yields "" — treating that as a parent makes
+  // NavTreeResource.preloadParents fail with:
+  //   Entity not found: "node://" / Path: (blank)
+  return parts
+    .map((_, i, array) => createPath(...array.slice(0, i)))
+    .filter(parent => parent !== path && parent !== '');
 }
